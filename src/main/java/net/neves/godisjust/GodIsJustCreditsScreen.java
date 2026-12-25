@@ -15,7 +15,7 @@ public final class GodIsJustCreditsScreen extends Screen {
 
     @Override
     protected void init() {
-        addDrawableChild(ButtonWidget.builder(Text.literal("Voltar"), button -> this.client.setScreen(parent))
+        addDrawableChild(ButtonWidget.builder(Text.literal("Voltar"), button -> { GodIsJustClient.playClick(); this.client.setScreen(parent); })
                 .dimensions(this.width / 2 - 95, this.height / 2 + 35, 190, 20).build());
     }
 

@@ -1,30 +1,23 @@
-# GodIsJust — Fabric 1.21.11
+# God Is Just — Fabric 1.21.11
 
-Projeto inicial do cliente GodIsJust para Minecraft Java 1.21.11 / Fabric / Java 21.
+Client-side Fabric mod project for Minecraft 1.21.11 (Java 21).
 
-## O que já está nesta base
-- Mod Fabric client-side com metadados próprios.
-- Tecla **Right Shift** para abrir o menu GodIsJust.
-- Interface escura inicial com botões de módulos demonstrativos.
-- Tela de créditos: **Neves — Owner**.
-- GitHub Actions para compilar e publicar o JAR como Artifact.
-- Catálogo JSON inicial para organizar futuros cosméticos.
+## Implemented in this source package
+- Right Shift opens/closes the client menu.
+- Menu panel and its controls animate into view with a smooth slide/easing transition; animation can be disabled.
+- Navigation tabs for Home, HUD, Cosmetics and Animations.
+- HUD, UI animation and button-sound preferences are saved in `config/godisjust.properties`.
+- Cosmetic selection state (None/Cape/Hat) is saved locally.
+- Credits screen identifies Neves as Owner.
+- Rendering deliberately avoids Minecraft's blur pipeline for compatibility with Android launchers.
 
-## Estado real
-Esta é a fundação compilável do projeto, não a versão completa de todos os recursos pedidos. Os botões de módulos são protótipos visuais; cosméticos renderizados, animações, HUD completo e tela inicial estilo PS5 ainda precisam ser implementados e testados em etapas.
+## Not implemented yet
+- Actual in-world cape/hat/accessory rendering on the player model.
+- A rendered, movable HUD overlay (the current HUD control stores the preference only).
+- Character emote/animation systems.
+- PS5-style title-screen server carousel and wallpaper/banner editor.
 
-## Compilar localmente
-Requer JDK 21 e Gradle 9.x:
-```bash
-gradle build
-```
-O JAR remapeado fica em `build/libs/`.
+Those features require separate renderer, HUD, and title-screen integration. Cosmetic options in this build are selection placeholders and do not appear on the player yet.
 
-## Compilar no GitHub
-Envie o projeto para um repositório GitHub. O workflow em `.github/workflows/build.yml` compila em cada push e disponibiliza o JAR em Actions → workflow → Artifacts.
-
-## Controles
-- `Right Shift`: abrir/fechar o menu.
-
-## Sobre a referência JackalClient
-O ZIP fornecido contém um projeto C++/Windows e o README informa que não é um cliente Minecraft Ghost Client e que o repositório disponibiliza apenas parte do código. Por isso, esta base não copia nem converte os fontes do JackalClient; usa apenas a ideia geral de interface modular. Consulte a licença e os avisos de terceiros antes de reutilizar qualquer código ou recurso de outro projeto.
+## Build
+Use Java 21 and run `gradle --no-daemon clean build`, or push to GitHub and use the included Actions workflow. The workflow uploads the built JAR as `GodIsJust-Fabric-1.21.11`.

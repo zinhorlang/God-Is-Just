@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "id": "godisjust",
   "version": "${version}",
-  "name": "GodIsJust",
-  "description": "GodIsJust client-side foundation for Minecraft 1.21.11.",
+  "name": "God Is Just",
+  "description": "God Is Just client-side foundation for Minecraft 1.21.11.",
   "authors": ["Neves"],
   "contact": {
     "sources": ""

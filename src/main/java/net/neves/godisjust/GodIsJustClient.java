@@ -7,6 +7,8 @@ import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.option.KeyBinding;
 import net.minecraft.client.util.InputUtil;
 import net.minecraft.text.Text;
+import net.minecraft.sound.SoundEvents;
+import net.minecraft.client.sound.PositionedSoundInstance;
 import net.minecraft.util.Identifier;
 import org.lwjgl.glfw.GLFW;
 
@@ -17,30 +19,28 @@ public final class GodIsJustClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
+        GodIsJustConfig.load();
         openMenuKey = KeyBindingHelper.registerKeyBinding(new KeyBinding(
-                "key.godisjust.open_menu",
-                InputUtil.Type.KEYSYM,
-                GLFW.GLFW_KEY_RIGHT_SHIFT,
-                GOD_IS_JUST_CATEGORY
-        ));
-
+                "key.godisjust.open_menu", InputUtil.Type.KEYSYM,
+                GLFW.GLFW_KEY_RIGHT_SHIFT, GOD_IS_JUST_CATEGORY));
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
             while (openMenuKey.wasPressed()) {
-                if (client.currentScreen instanceof GodIsJustScreen) {
-                    client.setScreen(null);
-                } else if (client.currentScreen == null) {
-                    client.setScreen(new GodIsJustScreen());
-                }
+                if (client.currentScreen instanceof GodIsJustScreen) client.setScreen(null);
+                else if (client.currentScreen == null) client.setScreen(new GodIsJustScreen());
             }
         });
+        System.out.println("[GodIsJust] Ready. Press Right Shift to open the menu.");
+    }
 
-        System.out.println("[GodIsJust] Client initialized. Press Right Shift to open the menu.");
+    public static void playClick() {
+        if (GodIsJustConfig.clickSounds) {
+            MinecraftClient.getInstance().getSoundManager().play(
+                    PositionedSoundInstance.ui(SoundEvents.UI_BUTTON_CLICK, 0.85F));
+        }
     }
 
     public static void showNotice(String message) {
         MinecraftClient client = MinecraftClient.getInstance();
-        if (client.player != null) {
-            client.player.sendMessage(Text.literal("[GodIsJust] " + message), true);
-        }
+        if (client.player != null) client.player.sendMessage(Text.literal("[God Is Just] " + message), true);
     }
 }
