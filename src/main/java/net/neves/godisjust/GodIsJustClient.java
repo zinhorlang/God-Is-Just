@@ -12,7 +12,7 @@ import org.lwjgl.glfw.GLFW;
 
 public final class GodIsJustClient implements ClientModInitializer {
     private static KeyBinding openMenuKey;
-    private static final KeyBinding.Category GOD IS JUST_CATEGORY =
+    private static final KeyBinding.Category GOD_IS_JUST_CATEGORY =
             KeyBinding.Category.create(Identifier.of("godisjust", "main"));
 
     @Override
@@ -21,7 +21,7 @@ public final class GodIsJustClient implements ClientModInitializer {
                 "key.godisjust.open_menu",
                 InputUtil.Type.KEYSYM,
                 GLFW.GLFW_KEY_RIGHT_SHIFT,
-                GOD IS JUST_CATEGORY
+                GOD_IS_JUST_CATEGORY
         ));
 
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
