@@ -1,9 +1,11 @@
 package net.neves.godisjust;
 
 import net.minecraft.client.gui.DrawContext;
+import net.minecraft.client.gl.RenderPipelines;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.text.Text;
+import net.minecraft.util.Identifier;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.IdentityHashMap;
@@ -66,6 +68,8 @@ public final class GodIsJustScreen extends Screen {
                 addButton("Abrir configurações do HUD", x, y, 286, () -> changeTab(Tab.HUD));
                 addButton("Ver cosméticos", x, y + 27, 286, () -> changeTab(Tab.COSMETICS));
                 addButton("Configurar animações", x, y + 54, 286, () -> changeTab(Tab.ANIMATIONS));
+                addButton("Fundo anterior", x, y + 81, 137, () -> cycleBackground(-1));
+                addButton("Próximo fundo", x + 149, y + 81, 137, () -> cycleBackground(1));
             }
             case HUD -> addButton("HUD: " + (GodIsJustConfig.hudEnabled ? "ON" : "OFF"), x, y, 286, () -> {
                 GodIsJustConfig.hudEnabled = !GodIsJustConfig.hudEnabled;
@@ -90,6 +94,13 @@ public final class GodIsJustScreen extends Screen {
         }
     }
 
+    private void cycleBackground(int direction) {
+        GodIsJustConfig.backgroundIndex = Math.floorMod(GodIsJustConfig.backgroundIndex + direction, 4);
+        GodIsJustConfig.save();
+        GodIsJustClient.showNotice("Banner " + (GodIsJustConfig.backgroundIndex + 1) + " selecionado");
+        changeTab(Tab.HOME);
+    }
+
     private void selectCosmetic(String value) {
         GodIsJustConfig.cosmetic = value;
         GodIsJustConfig.save();
@@ -99,7 +110,23 @@ public final class GodIsJustScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        context.fill(0, 0, width, height, 0xD9000000);
+        Identifier[] banners = new Identifier[] {
+                Identifier.of("godisjust", "textures/backgrounds/banner_1.png"),
+                Identifier.of("godisjust", "textures/backgrounds/banner_2.png"),
+                Identifier.of("godisjust", "textures/backgrounds/banner_3.png"),
+                Identifier.of("godisjust", "textures/backgrounds/banner_4.png")
+        };
+        int banner = Math.floorMod(GodIsJustConfig.backgroundIndex, banners.length);
+        int textureHeight = banner == 2 ? 807 : 864;
+        // Preserve the exact original banner proportions and show the complete image.
+        float scale = Math.min(width / 1536.0F, height / (float) textureHeight);
+        int drawWidth = Math.round(1536 * scale);
+        int drawHeight = Math.round(textureHeight * scale);
+        int drawX = (width - drawWidth) / 2;
+        int drawY = (height - drawHeight) / 2;
+        context.fill(0, 0, width, height, 0xFF000000);
+        context.drawTexture(RenderPipelines.GUI_TEXTURED, banners[banner], drawX, drawY, 0.0F, 0.0F,
+                drawWidth, drawHeight, 1536, textureHeight, 1536, textureHeight, 0xFFFFFFFF);
         float t = Math.min(1.0F, (System.currentTimeMillis() - openedAt) / 360.0F);
         float eased = 1.0F - (float)Math.pow(1.0F - t, 3.0);
         int slide = GodIsJustConfig.animationsEnabled ? Math.round((1.0F - eased) * 42.0F) : 0;

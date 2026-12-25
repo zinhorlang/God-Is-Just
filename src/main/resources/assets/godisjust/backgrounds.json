@@ -1,0 +1,9 @@
+{
+  "selected_by_default": 0,
+  "backgrounds": [
+    {"id": "banner_1", "texture": "godisjust:textures/backgrounds/banner_1.png", "source": "49383.webp"},
+    {"id": "banner_2", "texture": "godisjust:textures/backgrounds/banner_2.png", "source": "49384.webp"},
+    {"id": "banner_3", "texture": "godisjust:textures/backgrounds/banner_3.png", "source": "49385.webp"},
+    {"id": "banner_4", "texture": "godisjust:textures/backgrounds/banner_4.png", "source": "49386.webp"}
+  ]
+}

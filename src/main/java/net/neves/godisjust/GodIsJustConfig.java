@@ -16,6 +16,7 @@ public final class GodIsJustConfig {
     public static boolean animationsEnabled = true;
     public static boolean clickSounds = true;
     public static String cosmetic = "Nenhum";
+    public static int backgroundIndex = 0;
 
     private GodIsJustConfig() {}
 
@@ -28,6 +29,7 @@ public final class GodIsJustConfig {
             animationsEnabled = Boolean.parseBoolean(p.getProperty("animations", "true"));
             clickSounds = Boolean.parseBoolean(p.getProperty("clickSounds", "true"));
             cosmetic = p.getProperty("cosmetic", "Nenhum");
+            backgroundIndex = Math.floorMod(Integer.parseInt(p.getProperty("backgroundIndex", "0")), 4);
         } catch (IOException e) {
             System.err.println("[GodIsJust] Could not load config: " + e.getMessage());
         }
@@ -39,6 +41,7 @@ public final class GodIsJustConfig {
         p.setProperty("animations", Boolean.toString(animationsEnabled));
         p.setProperty("clickSounds", Boolean.toString(clickSounds));
         p.setProperty("cosmetic", cosmetic);
+        p.setProperty("backgroundIndex", Integer.toString(backgroundIndex));
         try {
             Files.createDirectories(FILE.getParent());
             try (OutputStream out = Files.newOutputStream(FILE)) {

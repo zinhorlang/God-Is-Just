@@ -21,3 +21,12 @@ Those features require separate renderer, HUD, and title-screen integration. Cos
 
 ## Build
 Use Java 21 and run `gradle --no-daemon clean build`, or push to GitHub and use the included Actions workflow. The workflow uploads the built JAR as `GodIsJust-Fabric-1.21.11`.
+
+
+## Personalização adicionada nesta revisão
+- Quatro banners fornecidos pelo usuário convertidos para PNG e incluídos em `assets/godisjust/textures/backgrounds/`.
+- O menu permite alternar entre os quatro fundos e salva a escolha em `config/godisjust.properties`.
+- A tela de créditos exibe o retrato fornecido para Neves e o texto Owner.
+
+## Recursos ainda não implementados
+A presença de um item no catálogo não significa que ele já seja renderizado no jogador. Modelos de capas, chapéus, acessórios e pernas cosméticas precisam de modelos/texturas e integração de renderização; HUD móvel, emotes, tela inicial de servidores e módulos de jogo também precisam de implementação e teste próprios.
